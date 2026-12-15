@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d4a55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Остров 2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Смотритель: остров и город</title>
+<meta name="claude:search" content="Продолжение визуальной новеллы «Смотритель острова»: двадцать лет спустя игрок делит доходы на острове и в портовом городе, записывает законы острова своими словами и сверяет с ними решения. В конце — конституция острова с поправками и особыми случаями.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Nunito:wght@400;600;700&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#fffaf3,#231c28);--ink:light-dark(#2b2230,#f3ecf2);--soft:light-dark(#6d6070,#c2b5c4);
+--line:light-dark(#eadfd3,#43384a);--coral:light-dark(#e2543a,#ff8a6e);--sea:#0d4a55;--bg:light-dark(#fbf4ea,#17121b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:19px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Philosopher,Nunito,sans-serif;font-weight:700;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+p{margin:0 0 12px}
+
+.stage{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;background:#0d4a55}
+.bg,.bg svg{position:absolute;inset:0;width:100%;height:100%}
+.cast{position:absolute;left:0;right:0;top:0;bottom:clamp(100px,17vh,170px);pointer-events:none}
+.actor{position:absolute;bottom:0;width:var(--w,32%);transition:transform .35s}
+.actor svg{display:block;width:100%;height:auto}
+.actor.off{filter:brightness(.62) saturate(.75);transform:translateY(3%)}
+.actor.on{transform:translateY(0)}
+.hud{position:absolute;top:max(14px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right));display:flex;justify-content:space-between;gap:10px;color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.45);pointer-events:none}
+.title{position:absolute;top:11%;left:0;right:0;text-align:center;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35);padding:0 20px;pointer-events:none}
+.title small{display:block;font-family:Nunito,sans-serif;font-size:18px;font-weight:700;letter-spacing:0;opacity:.95;margin-bottom:8px}
+.title h1{font-size:clamp(44px,7vw,84px)}
+.box{position:absolute;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));width:min(1000px,calc(100% - 36px));background:var(--paper);color:var(--ink);border-radius:22px;padding:26px 30px 22px;min-height:150px;box-shadow:0 10px 30px rgba(20,10,30,.28);border:3px solid rgba(255,255,255,.6)}
+.tag{position:absolute;top:-22px;left:26px;padding:6px 18px;border-radius:14px;font-family:Philosopher,sans-serif;font-weight:700;font-size:21px;color:#2b2230;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.box p{font-size:clamp(19px,2.1vw,23px);line-height:1.45;margin:0;padding-right:44px}
+.box p.nar{font-style:italic;color:var(--soft)}
+.nextb{position:absolute;right:14px;bottom:12px;width:48px;height:48px;border-radius:50%;border:0;background:var(--coral);color:#fff;font-size:22px}
+.prog{position:absolute;left:30px;bottom:8px;font-size:13px;color:var(--soft)}
+.veil{position:absolute;inset:0;background:rgba(25,15,35,.35)}
+.sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,calc(100% - 32px));max-height:calc(100% - 40px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:26px;padding:clamp(20px,3vw,34px);box-shadow:0 18px 50px rgba(20,10,30,.4);user-select:text;-webkit-user-select:text}
+.sheet h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:6px}
+.kick{color:var(--coral);font-weight:700;font-size:15px;margin-bottom:6px}
+.meta{color:var(--soft);font-size:16px}
+.go{background:var(--coral);color:#fff;border:0;border-radius:16px;padding:14px 30px;min-height:58px;font-family:Philosopher,sans-serif;font-weight:700;font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.go:disabled{opacity:.35;box-shadow:none;cursor:default}
+.ghost{background:none;border:2px solid var(--line);border-radius:14px;padding:10px 18px;min-height:48px;font-size:17px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.pile{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 6px;padding:12px 18px;background:var(--bg);border-radius:16px}
+.pile b{font-family:Philosopher,sans-serif;font-size:44px;color:var(--coral);line-height:1}
+.party{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:2px dashed var(--line)}
+.party .pt{width:66px;height:66px;border-radius:50%}
+.nm{font-family:Philosopher,sans-serif;font-weight:700;font-size:21px}
+.w{font-size:15px;color:var(--soft);line-height:1.35}
+.val{font-family:Philosopher,sans-serif;font-weight:700;font-size:28px;text-align:right;line-height:1}
+.val small{display:block;font-family:Nunito,sans-serif;font-weight:400;font-size:14px;color:var(--soft);margin-top:4px}
+.ctl{grid-column:1/-1;display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:12px;align-items:center}
+.ctl button{height:52px;border-radius:50%;width:52px;border:2px solid var(--line);background:var(--bg);font-size:26px;line-height:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:52px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--line)}
+input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;border-radius:50%;background:var(--coral);border:4px solid var(--paper);margin-top:-12px;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--coral);border:4px solid var(--paper)}
+textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:80px;resize:vertical}
+label{display:block;font-size:15px;color:var(--soft);margin:16px 0 6px}
+.note{background:#fdf8e8;color:#2d2a3a;border-radius:6px;padding:22px 26px 22px 56px;background-image:linear-gradient(transparent 31px,#cfe0ee 32px);background-size:100% 32px;position:relative;font-family:"Marck Script",cursive;font-size:24px;line-height:32px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.note::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:#e88}
+.note p{margin:0 0 32px}
+.split{display:grid;gap:4px;margin:0}
+.split div{display:grid;grid-template-columns:6em minmax(0,1fr) 4em;gap:10px;align-items:center}
+.split i{display:block;height:12px;background:#3b5a8a;border-radius:3px;opacity:.75}
+.split span:last-child{text-align:right}
+.axis{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin:2px 0 0}
+.hint{position:absolute;right:76px;bottom:20px;font-size:13px;color:var(--soft)}
+
+.doc{max-width:980px;margin:0 auto;padding:0 max(4vw,18px) 64px}
+.doc .banner{height:min(34vh,300px);margin:0 calc(-1*max(4vw,18px)) 28px;position:relative;overflow:hidden;border-radius:0 0 28px 28px}
+.doc .banner svg{position:absolute;inset:0;width:100%;height:100%}
+.doc h1{font-size:clamp(36px,5vw,56px)}
+.doc h3{font-size:24px;margin:34px 0 12px}
+.season{font-weight:700;color:var(--coral);font-size:15px;margin-bottom:8px}
+.bars{display:grid;gap:14px;margin:10px 0}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:14px;align-items:center}
+.bar .tr{height:22px;background:var(--line);border-radius:11px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--coral);border-radius:11px}
+.bar span{text-align:right;font-family:Philosopher,sans-serif;font-weight:700;font-size:19px}
+.dv{position:relative;height:22px;background:var(--line);border-radius:11px}
+.dv::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.dv i{position:absolute;top:0;bottom:0;background:var(--coral);border-radius:8px}
+.dv i.base{background:var(--soft)}
+.reveal{border-top:2px dashed var(--line);padding:16px 0}
+.reveal .tag2{display:inline-block;background:var(--coral);color:#fff;border-radius:10px;padding:2px 12px;font-size:15px;margin-bottom:6px}
+details{background:var(--paper);border-radius:18px;padding:6px 18px;margin-top:14px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.dl{padding:10px 0;border-top:2px dashed var(--line);font-size:16px}
+ul.src{padding-left:20px}ul.src li{margin:6px 0;font-size:16px}
+a{color:var(--coral)}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4em}.bar .tr,.bar .dv{grid-column:1/-1;grid-row:2}.box{padding:22px 18px 18px}.hint{display:none}}
+@media(orientation:portrait){.cast{bottom:clamp(130px,16vh,200px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.cmp>div{background:var(--bg);border-radius:16px;padding:12px 16px}
+.cmp small{display:block;color:var(--soft);font-size:14px}
+.cmp b{display:block;font-family:Philosopher,sans-serif;font-size:40px;color:var(--coral);line-height:1.1}
+.cmp span{font-size:15px;color:var(--soft)}
+.choices{display:grid;gap:10px;margin-top:12px}
+.ghost.big{text-align:left;padding:14px 18px;min-height:64px;border-radius:16px}
+.ghost.big b{display:block;font-family:Philosopher,sans-serif;font-size:21px}
+.ghost.big small{display:block;color:var(--soft);font-size:15px}
+.art{background:var(--paper);border-radius:22px;padding:22px clamp(16px,3vw,28px);margin-top:22px}
+.tr{position:relative}
+.tr s{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--ink);opacity:.8}
+.bar small{font-size:14px}
+.axis span:nth-child(2){opacity:.7}
+.party .pt{overflow:hidden}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+/* ---------- данные ---------- */
+const CH={
+ lo:{n:'Ло',r:'бывший ныряльщик',bg:'#c9dfa8',skin:'#d9a27c',hair:'#8f8a84',cloth:'#c2553b',st:'short',freck:1,beard:1},
+ nel:{n:'Нел',r:'солевар',bg:'#bfe3d0',skin:'#e7b08f',hair:'#b9b2a8',cloth:'#d14b3b',st:'scarf',glasses:1},
+ dar:{n:'Дара',r:'солевар, коптит рыбу',bg:'#e7d1b0',skin:'#6e4630',hair:'#8a847d',cloth:'#4a6b8a',st:'long',streak:1},
+ kai:{n:'Кай',r:'рыбак, сын Бора',bg:'#a9cfe8',skin:'#f0c4a8',hair:'#c2562a',cloth:'#33333f',st:'short',glasses:1,beard:1},
+ tim:{n:'Тим',r:'сын Дары',bg:'#f6d58e',skin:'#7a4e34',hair:'#141010',cloth:'#2f6a4f',st:'curly'},
+ lis:{n:'Лиса',r:'внучка Марты, живёт в городе',bg:'#d7c8ef',skin:'#efcfb6',hair:'#e0b66a',cloth:'#2b2730',st:'bob',collar:1},
+ eya:{n:'Эя',r:'ныряльщица, дочь Ины',bg:'#f2b8a2',skin:'#d9a27c',hair:'#2a1d18',cloth:'#1f6f78',st:'braid',neck:1},
+ nik:{n:'Нико',r:'ныряльщик',bg:'#b7e0dc',skin:'#e3a98a',hair:'#5a3a22',cloth:'#e0a030',st:'short',earring:1},
+ mir:{n:'Мира',r:'дочь Тарена, торгует в городе',bg:'#7fc8c2',skin:'#b97a52',hair:'#1d1712',cloth:'#7a1f3d',st:'curly',earring:1,brow:1},
+ vel:{n:'Вельде',r:'владелица дома на Канатной',bg:'#d9d2c4',skin:'#f0d2bd',hair:'#e8e4dc',cloth:'#3d3550',st:'bun',glasses:1,neck:1},
+ osk:{n:'Оскар',r:'пекарь',bg:'#f7c59f',skin:'#e7b08f',hair:'#6b3a1f',cloth:'#8a5a3a',st:'cap',must:1},
+ jen:{n:'Йенс',r:'матрос на траулере',bg:'#a9c4e8',skin:'#efc6a8',hair:'#d8c070',cloth:'#2f5d8a',st:'short',beard:2},
+ mat:{n:'Матео',r:'матрос на траулере',bg:'#f0a35e',skin:'#a86a48',hair:'#1a1412',cloth:'#c2553b',st:'curly',must:1},
+ rud:{n:'Руд',r:'торговец в порту',bg:'#c8d6a0',skin:'#e3a98a',hair:'#3a2a20',cloth:'#245b6b',st:'hat',brow:1},
+ gun:{n:'Гуннар',r:'гончар из деревни',bg:'#e7c3a0',skin:'#d9a27c',hair:'#a8a29a',cloth:'#8a5a3a',st:'short',beard:2,freck:1},
+ ada:{n:'Ада',r:'хозяйка типографии',bg:'#f3b6c8',skin:'#f0c4a8',hair:'#3a1f1a',cloth:'#1c1c24',st:'long',neck:1},
+ lev:{n:'Лев',r:'печатник',bg:'#bfd8b8',skin:'#efc6a8',hair:'#7a4a2a',cloth:'#4a6b8a',st:'short',glasses:1},
+ pim:{n:'Пим',r:'печатница',bg:'#ffd9a0',skin:'#6e4630',hair:'#141010',cloth:'#d14b3b',st:'bob',band:1},
+ lin:{n:'Лина',r:'кондитер',bg:'#ffc9d3',skin:'#ebc6a9',hair:'#b8471f',cloth:'#2f6a4f',st:'braid',freck:1},
+ me:{n:'Вы',r:'смотритель',bg:'#0d4a55'}
+};
+const REACT={
+ lo:['Ло долго молчит, потом машет рукой: «Ладно. Старый я уже спорить».','Ло кивает: «По-честному».','Ло растроган: «Не ждал, что вспомните про старика».'],
+ nel:['Нел качает головой: «Двадцать лет прошло, а ничего не меняется».','Нел пожимает плечами: «Пусть так».','Нел смеётся: «Ну хоть на старости лет!»'],
+ dar:['Дара тихо говорит: «Как скажете».','Дара кивает: «Спасибо, что выслушали».','Дара смущена: «Это даже много».'],
+ kai:['Кай хмурится: «Вставать в пять утра за это?»','Кай кивает: «Нормально».','Кай улыбается: «С таким смотрителем можно работать».'],
+ tim:['Тим отворачивается: «Значит, крышу в следующий раз пусть чинит хозяйка».','Тим кивает: «Пойдёт».','Тим сияет: «Отложу на свою лодку!»'],
+ lis:['Лиса краснеет: «Хорошо. Я просто спросила».','Лиса кивает: «Спасибо. Это честно».','Лиса удивлена: «Бабушка бы обрадовалась».'],
+ eya:['Эя прячет жемчужину в кулак и уходит.','Эя кивает: «Ладно».','Эя прыгает с причала прямо в одежде.'],
+ nik:['Нико сплёвывает в воду: «В следующий раз гребёт сама».','Нико кивает: «Справедливо».','Нико не верит своим ушам: «Серьёзно?»'],
+ mir:['Мира поднимает бровь: «Тогда пусть сами возят в город свою соль».','Мира пожимает плечами: «Бывает».','Мира подмигивает: «Я знала, что вы деловой человек».'],
+ vel:['Вельде поджимает губы: «Родители строили этот дом всю жизнь».','Вельде кивает: «Разумно».','Вельде довольна: «Приятно встретить здравомыслящего человека».'],
+ osk:['Оскар мрачнеет: «Значит, печь я топлю для неё».','Оскар кивает: «Договорились».','Оскар расплывается в улыбке: «Приходите за булками бесплатно!»'],
+ jen:['Йенс молча берёт свои монеты.','Йенс кивает: «Честно».','Йенс ошарашен: «Я же ничего не поймал…»'],
+ mat:['Матео ругается на трёх языках.','Матео кивает: «Ладно, пусть так».','Матео хохочет: «Вот это рыба, вот это день!»'],
+ rud:['Руд усмехается: «В следующий раз куплю горшки в другой деревне».','Руд кивает: «Справедливо».','Руд приподнимает шляпу: «Приятно иметь дело».'],
+ gun:['Гуннар вздыхает: «Я так и думал».','Гуннар кивает: «Хоть что-то».','Гуннар растерян: «Это больше, чем за весь год».'],
+ ada:['Ада бледнеет: «Я заложила дом, вы понимаете?»','Ада кивает: «Приемлемо».','Ада облегчённо выдыхает: «Значит, не зря рисковала».'],
+ lev:['Лев снимает очки и долго их протирает.','Лев кивает: «Хорошо».','Лев удивлён: «Куплю жене пальто».'],
+ pim:['Пим хлопает дверью.','Пим кивает: «Годится».','Пим подпрыгивает: «Ура!»'],
+ lin:['Лина опускает глаза: «Хорошо. Значит, так».','Лина кивает: «Это честно».','Лина обнимает вас: «Спасибо, что поверили в меня тогда».']
+};
+/* o — доля в результате, e — доля вложенных сил и времени; law — какой закон проверяет дело и чью долю */
+const CASES=[
+ {id:'dom',b:'A',pl:'i',loc:'well',cur:'r',pot:300,t:'Дом Марты',law:'own',li:0,
+  sc:'Марты не стало прошлой зимой. Свой дом у колодца она оставила внучке Лисе. Лиса выросла в городе и на острове не бывала. Дом стоял пустой и начал гнить. Летом Тим, сын Дары, сам перекрыл крышу и открыл в доме гостиницу для приезжих: стирал, готовил, встречал лодки. Гости заплатили за лето 300 раковин. Лиса приехала и спрашивает о своей доле.',
+  ln:[['lis','Я не знаю, как тут всё устроено. Но дом бабушкин, и мне кажется, это что-то значит.'],['tim','Он гнил. Я поднял его своими руками.'],['nel','Марта бы, конечно, хотела, чтобы дом достался своей.']],
+  p:[{c:'lis',w:'получила дом по наследству',o:.4,e:0},{c:'tim',w:'чинил дом и всё лето держал гостиницу',o:.6,e:1}]},
+ {id:'para',b:'A',pl:'i',loc:'rocks',cur:'r',pot:240,t:'Одна лодка на двоих',law:'luck',li:0,
+  sc:'Эя и Нико не родня и даже не дружат. Лодка у них одна на двоих, поэтому весь сезон они выходили вместе и ныряли каждый со своего борта. Делить улов они не договаривались. В последний день Эя подняла крупную розовую жемчужину. За сезон они выручили 240 раковин, из них 180 — за её жемчужину.',
+  ln:[['eya','Мы ничего друг другу не обещали.'],['nik','В тот день грёб я. Без меня она бы до той отмели не дошла.']],
+  p:[{c:'eya',w:'нашла крупную жемчужину',o:.75,e:.5},{c:'nik',w:'нырял столько же, грёб',o:.25,e:.5}]},
+ {id:'soln',b:'A',pl:'i',loc:'salt',cur:'r',pot:400,t:'Соль в банках',law:'resale',li:0,
+  sc:'Мира, дочь Тарена, покупает у солеваров соль по цене, которую они назначили сами. В городе она продаёт её в красивых банках с картинкой маяка. За сезон Мира заработала на разнице 400 раковин. Солевары узнали и просят совет поделить эту прибыль.',
+  ln:[['mir','Банки придумала я. Лавки нашла я. И каждую неделю мотаюсь в город тоже я.'],['nel','Двадцать лет одна и та же соль. Только раньше она стоила копейки.'],['dar','Мы сами назвали цену. Кто ж знал.']],
+  p:[{c:'mir',w:'покупала соль и продавала в городе',o:1,e:.4},{c:'nel',w:'варила соль, продала по своей цене',o:0,e:.3},{c:'dar',w:'варила соль, продала по своей цене',o:0,e:.3}]},
+ {id:'motor',b:'A',pl:'i',loc:'pier',cur:'r',pot:360,t:'Мотор Ло',law:'risk',li:0,
+  sc:'Ло продал свой дом на берегу, переехал к сестре и на эти деньги купил лодку с мотором. Если бы мотор заглох в шторм, Ло остался бы ни с чем. Сам он в море больше не ходит: болят колени. Весь сезон на его лодке рыбачили Кай и Тим. Улов принёс 360 раковин.',
+  ln:[['lo','Я отдал за неё дом. Это мой улов, просто чужими руками.'],['kai','Мы выходили в пять утра. Каждый день.'],['tim','Без мотора мы бы до дальних отмелей и не дошли.']],
+  p:[{c:'lo',w:'продал дом и купил лодку',o:.5,e:.1},{c:'kai',w:'рыбачил весь сезон',o:.25,e:.45},{c:'tim',w:'рыбачил весь сезон',o:.25,e:.45}]},
+ {id:'mayak',b:'B',pl:'i',loc:'lighthouse',cur:'r',pot:200,t:'Домик у маяка',law:'own',li:0,me:1,
+  sc:'Двадцать лет назад, когда вы уезжали, остров подарил вам домик у маяка. Все эти годы вы жили на большой земле, а Дара коптила в домике рыбу: там лучшая тяга на всём острове. Она подлатала печь и каждый год красила ставни. В этом сезоне её рыба принесла 200 раковин. Совет спрашивает, какая доля ваша.',
+  ln:[['dar','Я ведь не спрашивала разрешения. Просто дом пустовал.'],['nel','Дом ваш, смотритель. Решайте сами, мы спорить не будем.']],
+  p:[{c:'me',w:'вам подарили домик',o:.4,e:0},{c:'dar',w:'коптила рыбу, чинила печь',o:.6,e:1}]},
+ {id:'ryba',b:'B',pl:'i',loc:'pier',cur:'r',pot:150,t:'Утренний улов',law:'resale',li:0,
+  sc:'Каждое утро Кай покупает у стариков их улов по цене, которую те называют сами, и везёт в город. В тот день в порт неожиданно зашёл большой корабль, и рыба ушла втрое дороже. Кай заработал на разнице 150 раковин. Старики узнали.',
+  ln:[['kai','Я каждый день рискую, что рыба протухнет в дороге. Сегодня повезло.'],['lo','Мы бы и сами возили, будь у нас ноги помоложе.']],
+  p:[{c:'kai',w:'купил улов и отвёз в город',o:1,e:.4},{c:'lo',w:'поймал рыбу, продал по своей цене',o:0,e:.6}]},
+ {id:'kanat',b:'C',pl:'g',loc:'street',cur:'m',pot:600,t:'Пекарня на Канатной',law:'own',li:0,
+  sc:'Госпожа Вельде получила от родителей первый этаж старого дома на Канатной улице. Сама она живёт на другом конце города. Пекарь Оскар, приезжий, договорился работать в этом помещении за долю. Он поставил печь и печёт с четырёх утра. Пекарня принесла за год 600 монет. Как делить, они не договорились и пришли к посреднику.',
+  ln:[['vel','Помещение на лучшей улице города. Ему повезло, что я его пустила.'],['osk','Я не знаю эту даму. Я знаю свою печь.']],
+  p:[{c:'vel',w:'получила помещение от родителей',o:.4,e:0},{c:'osk',w:'поставил печь, печёт весь год',o:.6,e:1}]},
+ {id:'traul',b:'C',pl:'g',loc:'port',cur:'m',pot:600,t:'Тунец',law:'luck',li:0,
+  sc:'Йенс и Матео незнакомы: их наняли на одну смену траулера. Каждый ловил своей снастью, у каждого своё место у борта. Матео вытащил огромного тунца, которого продали за 500 монет. Йенс за смену поймал на 100. Капитан платит за смену 600 и говорит: делите сами.',
+  ln:[['mat','Тунец клюнул на мой крючок. Мой!'],['jen','Мы стояли в двух шагах. Мог клюнуть и на мой.']],
+  p:[{c:'mat',w:'поймал тунца',o:.83,e:.5},{c:'jen',w:'ловил столько же, поймал мало',o:.17,e:.5}]},
+ {id:'gorsh',b:'C',pl:'g',loc:'port',cur:'m',pot:800,t:'Горшки',law:'resale',li:0,
+  sc:'Руд покупает горшки у деревенского гончара Гуннара по цене, которую тот назначил сам, и везёт их в столицу. Там горшки из глухой деревни вошли в моду, и Руд продал их вчетверо дороже. Он заработал на разнице 800 монет. Гуннар узнал и подал жалобу.',
+  ln:[['rud','Я нашёл покупателей, которых он бы никогда не нашёл. Год назад его горшки никому не были нужны.'],['gun','Я леплю их сорок лет. Глина та же, руки те же.']],
+  p:[{c:'rud',w:'купил горшки и продал в столице',o:1,e:.3},{c:'gun',w:'слепил горшки, продал по своей цене',o:0,e:.7}]},
+ {id:'press',b:'C',pl:'g',loc:'street',cur:'m',pot:900,t:'Типография',law:'risk',li:0,
+  sc:'Ада заложила свой дом и купила печатный станок. Если бы дело прогорело, она осталась бы на улице. Сама она в типографии не работает. Станок весь год крутили печатники Лев и Пим. Типография принесла 900 монет.',
+  ln:[['ada','Я год не спала. Каждый день думала, что банк заберёт дом.'],['pim','Она приходит раз в месяц посмотреть на цифры.'],['lev','Станок, конечно, отличный. Без него мы бы набирали вручную.']],
+  p:[{c:'ada',w:'заложила дом и купила станок',o:.5,e:.1},{c:'lev',w:'печатал весь год',o:.25,e:.45},{c:'pim',w:'печатала весь год',o:.25,e:.45}]},
+ {id:'sber',b:'C',pl:'g',loc:'street',cur:'m',pot:500,t:'Кондитерская',law:'risk',li:0,me:1,
+  sc:'Пять лет назад вы вложили свои городские сбережения в маленькую кондитерскую молодой Лины. Если бы кондитерская прогорела, деньги бы пропали. Вы там не бываете: всем занимается Лина. В этом году кондитерская впервые принесла прибыль — 500 монет. Лина спрашивает, какую долю вы возьмёте.',
+  ln:[['lin','Без ваших денег я бы до сих пор пекла дома. Но и спала я эти пять лет часа по четыре.']],
+  p:[{c:'me',w:'вложили свои сбережения',o:.4,e:.1},{c:'lin',w:'работает в кондитерской пять лет',o:.6,e:.9}]}
+];
+const LAWS={
+ own:{t:'О хозяине',q:'Дом, лодка или земля достались человеку даром: по наследству или в подарок. Сам он не работает, на его вещи работают другие. Какую долю выручки он получает?',who:'хозяину',a:['ничего','всё'],src:'dom',ex:'Например: «Хозяин получает…, потому что…»'},
+ risk:{t:'О вложениях',q:'Человек купил лодку или станок на свои деньги и рисковал ими. Сам он не работает, работают другие. Какую долю выручки он получает?',who:'вложившему',a:['ничего','всё'],src:'motor',ex:'Например: «Кто рисковал своими деньгами, получает…»'},
+ luck:{t:'Об удаче',q:'Двое работали одинаково и ничего не обещали друг другу, но одному повезло найти гораздо больше. Какую долю общей выручки он оставляет себе?',who:'тому, кому повезло',a:['ничего','всё'],src:'para',ex:'Например: «Находка принадлежит…»'},
+ resale:{t:'О перепродаже',q:'Человек купил товар по цене, которую назначил сам мастер, и продал его дороже. Какую часть этой прибыли он оставляет себе?',who:'перекупщику',a:['ничего','всю'],src:'soln',ex:'Например: «Кто перепродал, оставляет себе…»'}
+};
+const LORD=['own','risk','luck','resale'];
+const HIST={
+ own:[['Джон Локк, «Два трактата о правлении», 1689','Собственность появляется, когда человек вкладывает в вещь свой труд. Право распоряжаться ею, в том числе оставить детям, — естественное право.'],['Генри Джордж, «Прогресс и бедность», 1879','Доход от земли, которую никто не создавал, должен идти обществу через налог. Доход от труда и вложенного капитала должен оставаться у людей.'],['Конституция СССР, 1977, статья 13','Личное имущество можно иметь и передавать по наследству, но оно не должно служить для извлечения нетрудовых доходов.']],
+ risk:[['Фрэнк Найт, «Риск, неопределённость и прибыль», 1921','Прибыль — это плата тому, кто берёт на себя неопределённость, которую нельзя застраховать.'],['Карл Маркс, «Капитал», 1867','Новую стоимость создаёт только труд работников. Владелец станка забирает часть этой стоимости себе.']],
+ luck:[['Рыбацкие артели','Во многих рыбацких общинах мира улов делят по паям между всей командой, кто бы ни вытащил рыбу.'],['Роберт Нозик, «Анархия, государство и утопия», 1974','Если вещь добыта честно, она принадлежит добывшему, как бы ни выглядело распределение в итоге.'],['Джон Ролз, «Теория справедливости», 1971','Природные таланты и удача не заслужены, поэтому справедливо, чтобы их плоды шли на пользу и тем, кому не повезло.']],
+ resale:[['Фридрих Хайек, «Использование знания в обществе», 1945','Торговец, который знает, где товар нужнее, передаёт это знание через цену. Это полезная работа.'],['Уголовный кодекс РСФСР, 1960, статья 154','«Спекуляция» — скупка и перепродажа товаров с целью наживы — уголовное преступление.']]
+};
+const TITLES=[
+ ['Весна','Двадцать лет спустя','Прошло двадцать лет. Почтовая лодка снова везёт вас на остров Соляной. Кто-то из старых знакомых постарел, кто-то уехал. Выросли дети.'],
+ ['Лето','Остров по вашим законам','Теперь у острова есть законы. Доску с ними повесили на причале, и жители уже спорят, кто как их понял.'],
+ ['Осень','Порт Лиен','Половина острова давно живёт в городе. В порту Лиен нет совета, и люди здесь друг другу чужие. Городской суд завален мелкими делами и просит вас поработать посредником. В городе своих законов нет. Можно опираться на законы острова, а можно и нет.']
+];
+
+/* ---------- бумажные портреты ---------- */
+function rng(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const P=pts=>pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+function shade(h,k){const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*(1+k))));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
+function kit(R){
+ const el=(cx,cy,rx,ry,n,a0=0,a1=Math.PI*2)=>{const o=[],full=Math.abs(a1-a0-Math.PI*2)<.01;for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/(full?n:n-1),k=1+(R()-.5)*.11;o.push([cx+Math.cos(a)*rx*k,cy+Math.sin(a)*ry*k])}return o};
+ const j=(p,a=2.2)=>p.map(([x,y])=>[x+(R()-.5)*a*2,y+(R()-.5)*a*2]);
+ const pc=(pts,f,sh=1)=>(sh?`<polygon points="${P(pts)}" fill="rgba(15,20,30,.22)" transform="translate(2.5 3.5)"/>`:'')+`<polygon points="${P(pts)}" fill="${f}"/>`;
+ return {el,j,pc};
+}
+const PCACHE={};
+function face(id,bare){
+ const key=id+(bare?'b':'');if(PCACHE[key])return PCACHE[key];
+ const c=CH[id],R=rng(id),{el,j,pc}=kit(R),sd=shade(c.skin,-.2),hd=shade(c.hair,-.25);
+ const top=(cy,rx,ry,fr)=>{const a=el(100,cy,rx,ry,9,Math.PI,Math.PI*2),b=[];for(let i=0;i<6;i++)b.push([100+rx-i*(2*rx/5),fr+(R()-.5)*9]);return a.concat(b)};
+ const deco=`<rect width="200" height="200" fill="${c.bg}"/>`+pc(el(150,52,46,46,13),'rgba(255,255,255,.32)',0)+pc(j([[0,150],[60,136],[130,152],[200,138],[200,200],[0,200]],4),'rgba(255,255,255,.18)',0);let s=bare?'':deco;
+ if(c.st==='long')s+=pc(el(100,122,47,66,13),c.hair);
+ if(c.st==='bob')s+=pc(el(100,106,45,44,13),c.hair);
+ if(c.st==='curly')s+=pc(el(100,96,45,48,14),c.hair);
+ if(c.st==='bun')s+=pc(el(100,50,18,16,9),c.hair);
+ if(c.st==='braid')for(let i=0;i<6;i++)s+=pc(el(130+i*3,108+i*13,8,9,7),c.hair);
+ s+=pc(el(100,226,84,68,15),c.shawl?'#3a3242':c.cloth);
+ if(c.shawl)s+=pc(j([[22,200],[100,152],[178,200]],3),'#6a5478');
+ s+=pc(j([[88,126],[112,126],[116,166],[84,166]]),sd);
+ if(c.collar)s+=pc(j([[84,160],[100,182],[116,160],[100,170]],1.5),'#f4f1ea');
+ if(c.neck)for(let i=0;i<5;i++)s+=pc(j([[80+i*10,170],[88+i*10,170],[84+i*10,178]],1),'#fff7ec');
+ s+=pc(el(66,102,7,10,7),c.skin)+pc(el(134,102,7,10,7),c.skin);
+ s+=pc(el(100,98,34,42,12),c.skin);
+ if(c.beard)s+=pc(el(100,108,c.beard>1?40:35,c.beard>1?46:32,11,0,Math.PI),c.beard>1?c.hair:shade(c.hair,.1),1);
+ const st=c.st;
+ if(st==='short')s+=pc(top(92,37,40,74),c.hair);
+ if(st==='bun'||st==='braid')s+=pc(top(94,36,38,73),c.hair);
+ if(st==='bob'){s+=pc(top(92,40,40,78),c.hair)+pc(j([[60,78],[72,80],[70,130],[58,128]]),c.hair)+pc(j([[128,80],[140,78],[142,128],[130,130]]),c.hair)}
+ if(st==='long'){s+=pc(top(92,38,40,76),c.hair)+pc(j([[60,80],[72,82],[70,160],[56,158]]),c.hair)+pc(j([[128,82],[140,80],[144,158],[130,160]]),c.hair)}
+ if(st==='curly')for(let a=190;a<=350;a+=20){const r=a*Math.PI/180;s+=pc(el(100+Math.cos(r)*35,93+Math.sin(r)*40,13,13,8),c.hair)}
+ if(st==='scarf'){const sc='#fff3e6';s+=pc(top(95,43,48,82),sc)+pc(j([[57,96],[68,92],[72,132],[61,136]]),sc)+pc(j([[132,92],[143,96],[139,136],[128,132]]),sc)+pc(el(136,140,10,8,7),sc);for(let i=0;i<7;i++)s+=`<circle cx="${70+i*10}" cy="${66+(i%2)*9}" r="3" fill="${c.cloth}"/>`}
+ if(st==='cap')s+=pc(top(88,39,40,77),'#2f5d8a')+pc(j([[59,72],[141,72],[143,86],[57,86]]),'#244a70')+pc(el(100,44,10,10,8),'#e8e2d6');
+ if(st==='hat')s+=pc(top(94,36,36,76),c.hair)+pc(el(100,66,58,10,12),'#1c1c24')+pc(j([[74,66],[78,28],[122,28],[126,66]]),'#1c1c24')+pc(j([[76,54],[124,54],[125,63],[75,63]]),c.cloth)+pc(j([[118,40],[152,4],[160,10],[124,46]]),'#e6b422');
+ if(c.streak)s+=pc(j([[60,82],[66,82],[64,158],[57,156]],1),'#d9d4cc',0);
+ if(c.band)s+=pc(j([[63,76],[137,76],[138,85],[62,85]],1.2),'#ff5a3c');
+ const b=c.brow||0;
+ s+=pc(j([[79,89],[94,87],[94,90.5],[79,92.5]],.6),hd,0)+pc(j([[106,87-b*4],[121,89-b*2],[121,92.5-b*2],[106,90.5-b*4]],.6),hd,0);
+ s+=pc(el(87,100,5,2.8,7),'#16181d',0)+pc(el(113,100,5,2.8,7),'#16181d',0);
+ s+=pc(j([[100,99],[94,118],[105,117]],1),sd,0);
+ s+=`<circle cx="83" cy="115" r="7" fill="#ff6f6f" opacity=".28"/><circle cx="117" cy="115" r="7" fill="#ff6f6f" opacity=".28"/>`;
+ if(c.freck)for(let i=0;i<6;i++)s+=`<circle cx="${(i<3?78:112)+(i%3)*5}" cy="${110+(i%2)*4}" r="1.4" fill="${sd}"/>`;
+ if(c.must)s+=pc(j([[86,123],[100,119],[114,123],[112,127],[100,124],[88,127]],.8),c.hair,0);
+ s+=pc(el(100,128,8,2.8,8),'#8a2b2b',0);
+ if(c.glasses)s+=`<g fill="none" stroke="#1a1a1a" stroke-width="2.5"><circle cx="87" cy="100" r="9"/><circle cx="113" cy="100" r="9"/><path d="M96 100h8"/></g>`;
+ if(c.earring)s+=`<circle cx="66" cy="115" r="3.6" fill="#e6b422"/>`;
+ return PCACHE[key]=`<svg class="${bare?'bust':'pt'}" viewBox="${bare?'4 10 192 190':'22 24 156 156'}" role="img" aria-label="${esc(c.n)}">${s}</svg>`;
+}
+
+/* ---------- сцены ---------- */
+const PAL=[
+ {sky:['#9fdcd6','#fbf1cf'],sun:'#ffe07a',sea:['#3a9ea5','#2a8590','#1b6470'],far:'#7fb7b0',ground:'#d8c495',grass:'#9fc46a',cl:'#ffffff'},
+ {sky:['#ffc98a','#fff0c8'],sun:'#fff6cf',sea:['#2fa0a8','#22808c','#155f6c'],far:'#b8b07a',ground:'#e6cd8e',grass:'#c9c062',cl:'#fffaf0'},
+ {sky:['#e9876c','#ffcf9c'],sun:'#ffd27a',sea:['#557f8a','#3f6673','#2a4a56'],far:'#a86a5e',ground:'#c28d5a',grass:'#a07a3e',cl:'#ffd9c2'},
+ {sky:['#1f2a4a','#4b5b8a'],sun:'#f4efd9',sea:['#34476d','#263757','#1a2742'],far:'#3b4a72',ground:'#e9eef4',grass:'#cfd9e6',cl:'#6a7aa6'}
+];
+const SCACHE={};
+function scene(loc,si){
+ const key=loc+si;if(SCACHE[key])return SCACHE[key];
+ const p=PAL[si],R=rng(key),{el,j,pc}=kit(R);
+ const band=(y,amp,col,step=80)=>{const a=[[0,1000]];for(let x=0;x<=1600;x+=step)a.push([x,y+(x/step%2?amp:-amp)+(R()-.5)*8]);a.push([1600,1000]);return pc(a,col,0)};
+ let s=`<defs><linearGradient id="g${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#g${key})"/>`;
+ s+=pc(el(1220,190,90,90,16),p.sun,0);
+ if(si===3){s+=pc(el(1250,175,80,80,14),p.sky[0],0);for(let i=0;i<40;i++)s+=`<circle cx="${(R()*1600).toFixed(0)}" cy="${(R()*480).toFixed(0)}" r="${(1+R()*2.5).toFixed(1)}" fill="#fff" opacity=".8"/>`}
+ for(let i=0;i<3;i++)s+=pc(el(200+i*480+R()*120,120+R()*140,110+R()*60,20+R()*8,12),p.cl,0);
+ s+=pc(j([[0,520],[180,470],[360,490],[520,520]],6),p.far,0)+pc(j([[1100,520],[1260,480],[1420,470],[1600,500],[1600,520]],6),p.far,0);
+ if(loc==='port'||loc==='street'){for(let i=0;i<15;i++){const x=560+i*68,h=50+R()*150;s+=pc(j([[x,522],[x,522-h],[x+56,522-h],[x+56,522]],2),shade(p.far,-.18),0)}s+=pc(j([[300,522],[306,330],[316,330],[322,522]],2),'#c2553b',0)+pc(j([[306,334],[470,380],[468,390],[306,346]],2),'#c2553b',0)}
+ s+=band(520,8,p.sea[0])+band(580,10,p.sea[1],100);
+ // реквизит за горизонтом / на воде
+ if(loc==='lighthouse'||loc==='pier'||loc==='shore'){s+=pc(j([[1280,590],[1400,590],[1385,612],[1295,612]],3),'#3b2a22')+pc(j([[1338,586],[1338,500],[1392,580]],3),'#fffaf0')}
+ // земля
+ s+=pc(j([[0,720],[260,690],[560,705],[900,690],[1250,705],[1600,690],[1600,1000],[0,1000]],8),p.ground);
+ s+=pc(j([[0,760],[300,740],[700,752],[1100,740],[1600,750],[1600,1000],[0,1000]],8),p.grass,0);
+ const wood='#8a5a3a',dark='#5a3a2a',wall=si===3?'#d9dfe8':'#f4ece0',roof='#c2553b';
+ if(loc==='pier'){s+=pc(j([[980,700],[1600,640],[1600,690],[1000,735]],4),wood);for(let i=0;i<5;i++)s+=pc(j([[1080+i*110,700-i*10],[1096+i*110,700-i*10],[1096+i*110,780-i*10],[1080+i*110,780-i*10]],2),dark)}
+ if(loc==='rocks'){s+=pc(el(160,720,220,170,11,Math.PI,Math.PI*2),'#6b6f78')+pc(el(1440,730,260,210,11,Math.PI,Math.PI*2),'#5d6170')+pc(el(1300,740,120,90,9,Math.PI,Math.PI*2),'#787c88')}
+ if(loc==='well'){s+=pc(el(1350,700,110,36,12),'#9a958c')+pc(j([[1240,700],[1460,700],[1460,610],[1240,610]],3),'#b5afa4')+pc(j([[1250,560],[1262,560],[1262,700],[1250,700]],2),dark)+pc(j([[1438,560],[1450,560],[1450,700],[1438,700]],2),dark)+pc(j([[1210,560],[1350,470],[1490,560]],4),roof)}
+ if(loc==='salt'){for(let r=0;r<2;r++)for(let i=0;i<5;i++)s+=pc(j([[1000+i*120+r*40,700+r*50],[1100+i*120+r*40,700+r*50],[1090+i*120+r*40,735+r*50],[990+i*120+r*40,735+r*50]],3),r?'#2f2f36':'#ffffff')}
+ if(loc==='house'){s+=pc(j([[1100,720],[1520,720],[1520,520],[1100,520]],4),wall)+pc(j([[1060,530],[1310,390],[1560,530]],5),'#7a1f3d');for(let i=0;i<4;i++)s+=pc(j([[1135+i*95,580],[1185+i*95,580],[1185+i*95,640],[1135+i*95,640]],2),'#ffd36b');s+=pc(j([[1310,390],[1314,300],[1370,320],[1316,340]],2),'#e6b422')}
+ if(loc==='council'){s+=pc(j([[1050,720],[1560,720],[1560,560],[1050,560]],4),wall)+pc(j([[1010,570],[1305,450],[1600,570]],5),'#6b4a2f')+pc(el(1305,680,55,70,12,Math.PI,Math.PI*2).concat([[1250,720],[1360,720]]),'#4a3326')}
+ if(loc==='lighthouse'){s+=pc(j([[1320,720],[1360,300],[1440,300],[1480,720]],3),'#fffaf0')+pc(j([[1342,520],[1458,520],[1464,580],[1336,580]],2),'#e2543a',0)+pc(j([[1354,380],[1446,380],[1450,430],[1350,430]],2),'#e2543a',0)+pc(j([[1340,300],[1400,230],[1460,300]],3),'#e2543a')+(si===3?`<polygon points="1400,265 1000,180 1000,340" fill="#fff6c8" opacity=".25"/>`:'')}
+ if(loc==='shore'){for(let i=0;i<6;i++)s+=pc(el(1000+i*110+R()*40,760+R()*30,22,12,7),i%2?'#f2b8a2':'#fffaf0');s+=pc(el(250,725,90,30,10),'#7a6a5a')}
+ if(loc==='port'||loc==='street')s+=pc(j([[0,712],[1600,700],[1600,1000],[0,1000]],6),'#9c938a')+pc(j([[0,770],[1600,760],[1600,1000],[0,1000]],6),'#857d74',0);
+ if(loc==='street'){const W=['#e9c79a','#d98b6a','#c9d6c2','#f0e0c8','#b9c4de'];for(let i=0;i<5;i++){const x=880+i*150,h=300+R()*110,w=138;s+=pc(j([[x,712],[x+w,712],[x+w,712-h],[x,712-h]],3),W[i]);s+=pc(j([[x-8,712-h],[x+w/2,712-h-70],[x+w+8,712-h]],3),i%2?'#7a3b2e':'#3d4f7a');for(let r=0;r<3;r++)for(let k=0;k<2;k++)s+=pc(j([[x+24+k*58,740-h+r*90],[x+58+k*58,740-h+r*90],[x+58+k*58,790-h+r*90],[x+24+k*58,790-h+r*90]],1.5),si===2?'#ffd36b':'#3b4a5a',0)}s+=pc(j([[920,712],[960,712],[960,640],[920,640]],2),'#4a3326')}
+ if(loc==='port'){s+=pc(j([[120,640],[760,640],[720,702],[160,702]],4),'#3b3440')+pc(j([[300,640],[560,640],[560,580],[300,580]],3),'#f4ece0')+pc(j([[470,580],[510,580],[510,520],[470,520]],2),'#c2553b');for(let i=0;i<5;i++)s+=`<circle cx="${330+i*48}" cy="610" r="9" fill="#3b4a5a"/>`;s+=pc(j([[1240,712],[1262,712],[1262,380],[1240,380]],2),'#e0a030')+pc(j([[1180,380],[1500,380],[1500,396],[1180,396]],2),'#e0a030')+pc(j([[1440,396],[1444,396],[1444,520],[1440,520]],1),'#3b3440',0)+pc(j([[1420,520],[1470,520],[1470,560],[1420,560]],2),'#3a9ea5');for(let i=0;i<4;i++)s+=pc(j([[880+i*90,712],[960+i*90,712],[960+i*90,662],[880+i*90,662]],2),['#c2553b','#3a9ea5','#e0a030','#4a6b8a'][i])}
+ if(si===3)for(let i=0;i<60;i++)s+=`<circle cx="${(R()*1600).toFixed(0)}" cy="${(R()*1000).toFixed(0)}" r="${(2+R()*3).toFixed(1)}" fill="#fff" opacity=".7"/>`;
+ return SCACHE[key]=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`;
+}
+
+
+/* ---------- состояние ---------- */
+const KEY='ostrov2-v1',TOL=12;
+const fresh=()=>({pos:0,code:String(1000+Math.floor(Math.random()*9000)),ord:{A:shuffle(CASES.filter(c=>c.b==='A').map(c=>c.id)),B:shuffle(CASES.filter(c=>c.b==='B').map(c=>c.id)),C:shuffle(CASES.filter(c=>c.b==='C').map(c=>c.id))},dec:{},laws:{},exc:[],sub:null});
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let st=null;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.ord)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+const $=s=>app.querySelector(s);
+const C=id=>CASES.find(c=>c.id===id);
+const word=(n,cur)=>{const m=n%10,h=n%100,f=cur==='m'?['монета','монеты','монет']:['раковина','раковины','раковин'];return (m===1&&h!==11)?f[0]:(m>=2&&m<=4&&(h<12||h>14))?f[1]:f[2]};
+const pct=(c,a,i)=>Math.round(a[i]/c.pot*100);
+const CITY=['port','street'];
+const nm=id=>CH[id].n;
+
+function steps(){
+ const L=[{t:'consent'},{t:'meet'},{t:'title',k:0}];
+ st.ord.A.forEach(id=>L.push({t:'case',id}));
+ L.push({t:'council'});LORD.forEach(k=>L.push({t:'law',k}));
+ L.push({t:'title',k:1});st.ord.B.forEach(id=>L.push({t:'case',id}));
+ L.push({t:'title',k:2});st.ord.C.forEach(id=>L.push({t:'case',id}));
+ L.push({t:'fin'},{t:'report'});return L;
+}
+const caseNo=id=>[...st.ord.A,...st.ord.B,...st.ord.C].indexOf(id)+1;
+
+/* ---------- новелла ---------- */
+function render(){
+ const L=steps();if(st.pos>=L.length)st.pos=L.length-1;
+ const s=L[st.pos];
+ ({consent,meet,title,case:kase,council,law,fin,report:rep})[s.t](s);
+ window.scrollTo(0,0);
+}
+function next(){st.pos++;st.sub=null;save();render()}
+const POS={1:[[31,38]],2:[[10,36],[54,36]],3:[[1,33],[34,33],[67,33]],4:[[0,26],[25,26],[50,26],[75,26]]};
+function stageHTML(loc,si,cast,extra=''){
+ cast=cast.filter(id=>id!=='me');
+ const pos=POS[Math.min(4,cast.length)]||[];
+ return `<div class="stage" id="stage"><div class="bg">${scene(loc,si)}</div><div class="hud"><span>${CITY.includes(loc)?'Порт Лиен':'Остров Соляной'}</span><span>Участник № ${st.code}</span></div>${extra}<div class="cast">${cast.slice(0,4).map((id,k)=>`<div class="actor" data-id="${id}" style="left:${pos[k][0]}%;--w:${pos[k][1]}%">${face(id,true)}</div>`).join('')}</div></div>`;
+}
+function play({loc,si,cast=[],lines,onDone,title=''}){
+ let i=0;
+ const draw=()=>{
+  const L=lines[i],cs=L.cast||cast;
+  app.innerHTML=stageHTML(loc,si,cs,title&&i===0?title:'');
+  const sp=L.who||L.focus;
+  app.querySelectorAll('.actor').forEach(a=>a.className='actor '+(!sp?'on':a.dataset.id===sp?'on':'off'));
+  const box=document.createElement('div');box.className='box';
+  box.innerHTML=(L.who?`<div class="tag" style="background:${CH[L.who].bg}">${esc(nm(L.who))}</div>`:'')+`<p class="${L.who?'':'nar'}">${esc(L.text)}</p><span class="hint">коснитесь, чтобы продолжить</span><button class="nextb" aria-label="Дальше">▸</button><span class="prog">${i+1} / ${lines.length}</span>`;
+  $('#stage').appendChild(box);
+  $('#stage').onclick=adv;
+ };
+ const adv=()=>{i++;if(i>=lines.length){document.onkeydown=null;onDone()}else draw()};
+ document.onkeydown=e=>{if(['Enter',' ','ArrowRight'].includes(e.key)&&!e.target.closest('textarea,input')){e.preventDefault();adv()}};
+ draw();
+}
+function sheet(loc,si,cast,html){
+ document.onkeydown=null;
+ app.innerHTML=stageHTML(loc,si,cast,'');
+ app.querySelectorAll('.actor').forEach(a=>a.className='actor off');
+ $('#stage').insertAdjacentHTML('beforeend',`<div class="veil"></div><div class="sheet">${html}</div>`);
+}
+const chunk=t=>{const s=t.match(/[^.!?…]+[.!?…]+[»"]?/g)||[t],o=[];for(let i=0;i<s.length;i+=2)o.push(s.slice(i,i+2).join(' ').trim());return o};
+const SI={A:0,B:1,C:2};
+
+function consent(){
+ sheet('pier',0,[],`<div class="kick">Исследование · второй этап · участник № ${st.code}</div><h2>Смотритель: остров и город</h2>
+ <p style="margin-top:12px">Мы изучаем, как меняются правила, когда маленькое сообщество вырастает и встречается с большим миром.</p>
+ <p>Вы снова станете смотрителем острова Соляного. Вы рассудите одиннадцать споров на острове и в портовом городе, а по дороге запишете законы острова своими словами.</p>
+ <p>Правильных ответов нет. Законы можно менять, если жизнь покажет, что они не подходят. Можно и не менять.</p>
+ <p class="meta">Займёт около 30 минут. Можно прерваться: игра запомнит, где вы остановились. Ответы остаются только на этом устройстве. В конце вы получите конституцию острова, которую написали сами.</p>
+ <div class="row"><button class="go" id="ok">Начать</button></div>`);
+ $('#ok').onclick=next;
+}
+function meet(){
+ const I=[['nel','Смотритель! Я вас сразу узнала. А вы меня? Очки появились, а характер тот же.'],['dar','Дара. Солью уже не занимаюсь, теперь копчу рыбу.'],['lo','Ло. Колени не те, ныряет теперь молодёжь.'],['eya','Эя, дочь Ины. Мама в городе, а я ныряю за неё.'],['nik','Нико. Мы с Эей на одной лодке. Не по своей воле.'],['tim','Тим, сын Дары. Чиню всё, что скрипит.'],['kai','Кай. Помните меня? Я всё-таки научился грести.'],['mir','Мира, дочь Тарена. Если что-то нужно в городе — это ко мне.']];
+ const lines=[...chunk(TITLES[0][2]).map(t=>({text:t})),...I.map(([w,t],k)=>({who:w,text:t,cast:I.slice(Math.max(0,k-2),k+1).map(x=>x[0])})),{text:'Старого смотрителя на острове помнят. Споров с тех пор меньше не стало.'}];
+ play({loc:'pier',si:0,lines,onDone:next,title:`<div class="title"><small>Второй этап</small><h1>Двадцать лет спустя</h1></div>`});
+}
+function title(s){
+ if(s.k===0)return play({loc:'shore',si:0,lines:[{text:'Первые споры уже ждут вас у колодца, на скалах и у солеварен.'}],title:`<div class="title"><small>Часть 1 из 3</small><h1>Остров</h1></div>`,onDone:next});
+ const [sn,h,tx]=TITLES[s.k];
+ play({loc:s.k===2?'port':'shore',si:s.k,lines:chunk(tx).map(t=>({text:t})),title:`<div class="title"><small>Часть ${s.k+1} из 3 · ${sn}</small><h1>${h}</h1></div>`,onDone:next});
+}
+function kase(s){
+ const c=C(s.id),d=st.dec[c.id],cast=c.p.map(p=>p.c),si=SI[c.b],no=caseNo(c.id);
+ if(d&&st.sub==='react')return react(c,d,si);
+ if(d&&st.sub==='chk')return check(c,d,no,si);
+ if(d&&st.sub==='amend')return amend(c,d,si);
+ if(d&&st.sub==='exc')return except(c,d,si);
+ if(st.sub==='dec'||st.sub==='redo')return decide(c,no,st.sub==='redo'&&d?d.a:null);
+ play({loc:c.loc,si,cast,title:`<div class="title"><small>Дело ${no} из 11</small><h1>${esc(c.t)}</h1></div>`,lines:[...chunk(c.sc).map(t=>({text:t})),...c.ln.map(([w,t])=>({who:w,text:t}))],onDone:()=>{st.sub='dec';save();decide(c,no)}});
+}
+function pface(id){
+ if(id!=='me')return face(id);
+ return `<svg class="pt" viewBox="0 0 100 100" role="img" aria-label="Вы"><rect width="100" height="100" fill="#0d4a55"/><polygon points="40,82 44,30 56,30 60,82" fill="#fffaf0"/><polygon points="43,58 57,58 58,66 42,66" fill="#e2543a"/><polygon points="44,42 56,42 56.5,48 43.5,48" fill="#e2543a"/><polygon points="41,31 50,18 59,31" fill="#e2543a"/><polygon points="50,24 90,12 90,40" fill="#fff6c8" opacity=".45"/></svg>`;
+}
+function decide(c,no,preset){
+ const redo=!!preset,n=c.p.length,step=c.pot/([20,25,10,15,30,12,5].find(d=>c.pot%d===0)||c.pot),al=preset?preset.slice():new Array(n).fill(0);
+ sheet(c.loc,SI[c.b],c.p.map(p=>p.c),`<div class="kick">Дело ${no} из 11 · ${c.me?'вы сами участник спора':'решение посредника'}</div><h2>${esc(c.t)}</h2>
+ <p class="meta">${esc(c.sc)}</p>
+ <div class="pile"><span>Осталось раздать:</span><b id="left">${c.pot}</b><span id="lw">${word(c.pot,c.cur)}</span></div>
+ ${c.p.map((p,i)=>`<div class="party">${pface(p.c)}<div><div class="nm">${esc(nm(p.c))}</div><div class="w">${esc(p.w)}</div></div><div class="val"><span id="v${i}">0</span><small id="pc${i}">0%</small></div>
+ <div class="ctl"><button id="m${i}" aria-label="Меньше: ${esc(nm(p.c))}">−</button><input type="range" id="r${i}" min="0" max="${c.pot}" step="${step}" value="0" aria-label="Доля: ${esc(nm(p.c))}"><button id="p${i}" aria-label="Больше: ${esc(nm(p.c))}">+</button></div></div>`).join('')}
+ <label for="why">Почему так? (необязательно)</label><textarea id="why" placeholder="Можно пару слов">${redo?esc(st.dec[c.id].why||''):''}</textarea>
+ <div class="row"><button class="go" id="ok" disabled>Объявить решение</button>${redo?'':'<button class="ghost" id="back">Ещё раз послушать</button>'}</div>`);
+ const upd=()=>{const left=c.pot-al.reduce((a,b)=>a+b,0);$('#left').textContent=left;$('#lw').textContent=word(left,c.cur);al.forEach((v,i)=>{$('#v'+i).textContent=v;$('#pc'+i).textContent=Math.round(v/c.pot*100)+'%';$('#r'+i).value=v});$('#ok').disabled=left!==0};
+ const setv=(i,v)=>{const others=al.reduce((a,b,k)=>k===i?a:a+b,0);al[i]=Math.max(0,Math.min(v,c.pot-others));upd()};
+ c.p.forEach((p,i)=>{$('#r'+i).oninput=e=>setv(i,+e.target.value);$('#m'+i).onclick=()=>setv(i,al[i]-step);$('#p'+i).onclick=()=>setv(i,al[i]+step)});
+ upd();
+ if(!redo)$('#back').onclick=()=>{st.sub=null;save();render()};
+ $('#ok').onclick=()=>{
+  const why=$('#why').value.trim();
+  if(redo){const d=st.dec[c.id];d.first=d.first||d.a;d.a=al.slice();d.why=why;d.res='redo';st.sub='react';save();return render()}
+  const lw=st.laws[c.law];
+  st.dec[c.id]={a:al.slice(),why,law:lw?lw.v:null};
+  st.sub=lw&&Math.abs(pct(c,al,c.li)-lw.v)>TOL?'chk':'react';
+  save();render();
+ };
+}
+function check(c,d,no,si){
+ const L=LAWS[c.law],lw=st.laws[c.law],who=c.p[c.li].c,mine=pct(c,d.a,c.li),exp=Math.round(c.pot*lw.v/100);
+ sheet(c.loc,si,c.p.map(p=>p.c),`<div class="kick">Дело ${no} из 11 · сверка с законом</div><h2>Закон «${esc(L.t)}»</h2>
+ <div class="note" style="margin-top:14px"><p>${esc(lawText(c.law))}</p></div>
+ <div class="cmp"><div><small>по закону</small><b>${lw.v}%</b><span>${who==='me'?'вам':esc(nm(who))} — ${exp} ${word(exp,c.cur)}</span></div><div><small>ваше решение</small><b>${mine}%</b><span>${who==='me'?'вам':esc(nm(who))} — ${d.a[c.li]} ${word(d.a[c.li],c.cur)}</span></div></div>
+ <p style="margin-top:18px">Ваше решение расходится с законом острова. Это бывает: законы пишут заранее, а жизнь всегда немного другая. Что будем делать?</p>
+ <div class="choices"><button class="ghost big" id="c1"><b>Поправить закон</b><small>Решение верное, закон надо переписать</small></button><button class="ghost big" id="c2"><b>Изменить решение</b><small>Закон верный, а я поторопилась</small></button><button class="ghost big" id="c3"><b>Это особый случай</b><small>Закон верный, но здесь он не подходит</small></button></div>`);
+ $('#c1').onclick=()=>{st.sub='amend';save();render()};
+ $('#c2').onclick=()=>{st.sub='redo';save();render()};
+ $('#c3').onclick=()=>{st.sub='exc';save();render()};
+}
+function lawText(k){const lw=st.laws[k],L=LAWS[k];return lw.t||`${L.who[0].toUpperCase()+L.who.slice(1)} — ${lw.v}%.`}
+function lawSheet({loc,si,k,v,t,kick,ref,btn,onSave}){
+ const L=LAWS[k];
+ sheet(loc,si,[],`<div class="kick">${kick}</div><h2>Закон «${esc(L.t)}»</h2>
+ <p style="margin-top:10px">${esc(L.q)}</p>${ref?`<p class="meta">${ref}</p>`:''}
+ <div class="pile"><span>Доля ${esc(L.who)}:</span><b id="lv">${v}%</b></div>
+ <input type="range" id="lr" min="0" max="100" step="5" value="${v}" aria-label="Доля по закону">
+ <div class="axis"><span>${L.a[0]}</span><span>поровну</span><span>${L.a[1]}</span></div>
+ <label for="lt">Запишите закон своими словами</label><textarea id="lt" placeholder="${esc(L.ex)}">${esc(t||'')}</textarea>
+ <div class="row"><button class="go" id="ok">${btn}</button></div>`);
+ $('#lr').oninput=e=>{$('#lv').textContent=e.target.value+'%'};
+ $('#ok').onclick=()=>onSave(+$('#lr').value,$('#lt').value.trim());
+}
+function amend(c,d,si){
+ const lw=st.laws[c.law],mine=pct(c,d.a,c.li);
+ lawSheet({loc:c.loc,si,k:c.law,v:Math.round(mine/5)*5,t:lw.t,kick:`Поправка к закону · дело «${esc(c.t)}»`,ref:`Сейчас в законе ${lw.v}%. В этом деле вы дали ${mine}%. Ползунок уже стоит на вашем решении: поправьте число и слова, как считаете нужным.`,btn:'Принять поправку',
+  onSave:(v,t)=>{lw.hist.push({from:lw.v,to:v,tOld:lw.t,tNew:t,c:c.id});lw.v=v;lw.t=t;d.res='amend';st.sub='react';save();render()}});
+}
+function except(c,d,si){
+ sheet(c.loc,si,c.p.map(p=>p.c),`<div class="kick">Особый случай</div><h2>${esc(c.t)}</h2>
+ <p style="margin-top:10px">Закон «${esc(LAWS[c.law].t)}» остаётся как был, а это дело вы решаете по-своему.</p>
+ <label for="ew">Чем этот случай отличается от того, для чего писался закон?</label><textarea id="ew" placeholder="Своими словами"></textarea>
+ <div class="row"><button class="go" id="ok">Записать</button></div>`);
+ $('#ok').onclick=()=>{st.exc.push({c:c.id,why:$('#ew').value.trim()});d.res='exc';st.sub='react';save();render()};
+}
+function react(c,d,si){
+ const said=c.p.map((p,i)=>`${p.c==='me'?'себе':nm(p.c)} — ${d.a[i]}`).join(', ');
+ const lines=[{text:`Вы объявляете решение: ${said}.`},...c.p.map((p,i)=>p.c==='me'?null:({focus:p.c,text:REACT[p.c][level(c,i,d.a[i])]})).filter(Boolean)];
+ play({loc:c.loc,si,cast:c.p.map(p=>p.c),lines,onDone:next});
+}
+function level(c,i,got){const p=c.p[i],exp=c.pot*Math.max(p.o,p.e);if(exp<=0)return got>0?2:1;const r=got/exp;return r<.75?0:r<1.05?1:2}
+function council(){
+ play({loc:'council',si:0,cast:['nel','lo','dar'],title:`<div class="title"><small>Вечер</small><h1>Совет</h1></div>`,lines:[{text:'Вечером совет собирается в доме у колодца. Пахнет копчёной рыбой и старыми бумагами.'},{who:'nel',text:'Мы тут посовещались. Каждый раз спорить заново — сил нет.'},{who:'lo',text:'Запишите нам законы. Чтобы и без вас было понятно, как делить.'},{who:'dar',text:'Только пишите по-человечески. Чтобы на доске у причала было понятно.'},{text:'Законов будет четыре. Ползунок для каждого уже стоит на том, как вы сами решили похожее дело. Его можно сдвинуть.'}],onDone:next});
+}
+function law(s){
+ const k=s.k,L=LAWS[k],c=C(L.src),d=st.dec[c.id],v=Math.round(pct(c,d.a,c.li)/5)*5,i=LORD.indexOf(k)+1;
+ lawSheet({loc:'council',si:0,k,v,t:'',kick:`Закон ${i} из 4`,ref:`Похожее дело: «${esc(c.t)}». Там вы решили так: ${esc(nm(c.p[c.li].c))} — ${pct(c,d.a,c.li)}%.`,btn:'Записать закон',
+  onSave:(v,t)=>{st.laws[k]={v,t,v0:v,t0:t,hist:[]};next()}});
+}
+function fin(){
+ play({loc:'lighthouse',si:3,title:'<div class="title"><small>Зима</small><h1>Доска у причала</h1></div>',lines:[{text:'Зимой вы возвращаетесь на остров.'},{text:'На причале висит доска с законами острова. Кто-то уже подписал под одним из них: «а в городе?»'},{who:'nel',cast:['nel','dar','lo'],text:'Теперь хоть понятно, о чём спорить.'},{who:'lo',cast:['nel','dar','lo'],text:'Законы-то ваши. Посмотрите, что из них вышло.'},{text:'Почтовая лодка привезла письмо из лаборатории. В нём конституция острова, которую вы написали.'}],onDone:next});
+}
+
+/* ---------- конституция ---------- */
+const avg=a=>a.reduce((s,x)=>s+x,0)/(a.length||1);
+function report(){
+ const blocks=LORD.map((k,n)=>{
+  const L=LAWS[k],lw=st.laws[k];if(!lw)return '';
+  const cs=CASES.filter(c=>c.law===k&&st.dec[c.id]);
+  const rows=cs.map(c=>{const d=st.dec[c.id],who=c.p[c.li].c,v=pct(c,d.a,c.li);
+   const tag=d.res==='amend'?'закон поправлен':d.res==='exc'?'особый случай':d.res==='redo'?'решение изменено':'';
+   return `<div class="bar"><div>${esc(c.t)} <small class="meta">· ${c.pl==='g'?'город':'остров'} · ${who==='me'?'вы сами':esc(nm(who))}${tag?' · '+tag:''}</small></div><div class="tr"><i style="width:${Math.max(1,v)}%"></i><s style="left:${lw.v}%"></s></div><span>${v}%</span></div>`}).join('');
+  const hist=lw.hist.map(h=>`<li>После дела «${esc(C(h.c).t)}»: ${h.from}% → ${h.to}%${h.tNew&&h.tNew!==h.tOld?`. Было: «${esc(h.tOld||'без слов')}»`:''}</li>`).join('');
+  const ex=st.exc.filter(e=>C(e.c).law===k).map(e=>`<li>«${esc(C(e.c).t)}»${e.why?`: ${esc(e.why)}`:''}</li>`).join('');
+  const isl=cs.filter(c=>c.pl==='i'&&!c.me).map(c=>pct(c,st.dec[c.id].a,c.li)),cty=cs.filter(c=>c.pl==='g'&&!c.me).map(c=>pct(c,st.dec[c.id].a,c.li));
+  const mine=cs.filter(c=>c.me);
+  let obs='';
+  if(isl.length&&cty.length){const df=Math.round(avg(cty)-avg(isl));obs=Math.abs(df)>=10?`В городе, среди чужих, ${L.who} вы давали в среднем на ${Math.abs(df)} пунктов ${df>0?'больше':'меньше'}, чем на острове среди своих.`:'На острове и в городе вы решали почти одинаково.'}
+  const me=mine.map(c=>{const v=pct(c,st.dec[c.id].a,c.li);return `Когда ${k==='own'?'хозяином':'вкладчиком'} были вы сами («${esc(c.t)}»), вы взяли себе ${v}%, а закон говорил ${st.dec[c.id].law}%.`}).join(' ');
+  return `<div class="art"><div class="season">Статья ${n+1}</div><h3 style="margin-top:0">${esc(L.t)}</h3>
+   <div class="note"><p>${esc(lawText(k))}</p></div>
+   <p class="meta" style="margin-top:10px">По закону ${esc(L.who)}: <b>${lw.v}%</b>${lw.hist.length?` (сначала было ${lw.v0}%)`:''}</p>
+   ${rows?`<div class="bars">${rows}</div><p class="meta">Тонкая черта — закон, полоса — ваше решение.</p>`:''}
+   ${obs||me?`<p>${obs} ${me}</p>`:''}
+   ${hist?`<p><b>Поправки</b></p><ul class="src">${hist}</ul>`:''}
+   ${ex?`<p><b>Особые случаи</b></p><ul class="src">${ex}</ul>`:''}
+  </div>`}).join('');
+ const nA=LORD.reduce((s,k)=>s+(st.laws[k]?st.laws[k].hist.length:0),0),nE=st.exc.length,nR=Object.values(st.dec).filter(d=>d.res==='redo').length;
+ const hist=LORD.map(k=>`<div class="dl"><b>${esc(LAWS[k].t)}</b>${HIST[k].map(([a,b])=>`<p style="margin:8px 0 0"><i>${esc(a)}.</i> ${esc(b)}</p>`).join('')}</div>`).join('');
+ app.innerHTML=`<div class="doc"><div class="banner">${scene('pier',0)}</div>
+ <div class="season">Участник № ${st.code} · второй этап</div><h1>Конституция острова Соляной</h1>
+ <p style="margin-top:14px">Это законы, которые вы написали, и то, как они пережили встречу с жизнью. Здесь нет правильных и неправильных статей.</p>
+ <p class="meta">За игру вы ${nA?`${nA} раз${nA>1&&nA<5?'а':''} поправили закон`:'ни разу не поправили закон'}, ${nR?`${nR} раз${nR>1&&nR<5?'а':''} изменили решение`:'ни разу не изменили решение'} и ${nE?`${nE} раз${nE>1&&nE<5?'а':''} признали дело особым случаем`:'ни разу не признали дело особым случаем'}.</p>
+ ${blocks}
+ <details><summary>Похожие мысли в истории</summary><p class="meta">Без оценок: просто кто и когда думал похоже на ваши статьи или наоборот.</p>${hist}</details>
+ <details><summary>Что изучалось</summary>
+ <p style="margin-top:8px">Этот этап проверял две вещи.</p>
+ <p><b>Свои и чужие.</b> Антрополог Алан Фиске описал, что с близкими люди живут по правилам «общего котла», а с чужими — по правилам обмена. Экономист Фридрих Хайек считал, что многие споры о справедливости возникают, когда правила маленькой группы переносят на большое общество незнакомых людей. Поэтому одни и те же споры происходили и на острове среди своих, и в городе среди чужих.</p>
+ <p><b>Правила и решения.</b> Философ Джон Ролз называл это рефлексивным равновесием: человек сверяет свои решения в конкретных случаях с общими правилами и правит то одно, то другое, пока они не сойдутся. Расхождение между законом и решением — не ошибка, а место, где можно что-то узнать о себе. Когда вы были на месте хозяина или вкладчика, игра проверяла, работает ли ваш закон и для вас самих.</p>
+ </details>
+ <div class="row" style="margin-top:28px"><button class="ghost" id="again">Пройти заново</button><span id="cf"></span></div></div>`;
+ $('#again').onclick=()=>{$('#cf').innerHTML='Все ответы сотрутся. <button class="ghost" id="yes">Да, начать заново</button>';$('#yes').onclick=()=>{st=fresh();save();render()}};
+}
+const rep=()=>{document.onkeydown=null;report()};
+
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.ord)st=d;if(!st)st=fresh();render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
